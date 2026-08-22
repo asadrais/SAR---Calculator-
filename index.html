@@ -1,1 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>SAR Calculator | Irrigation Water</title>
+
+    <meta name="description" content="Free Sodium Adsorption Ratio (SAR) calculator for irrigation water. Calculate SAR using sodium, calcium and magnesium concentrations in meq/L.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #1f2933;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #14532d;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 8px;
+            color: #14532d;
+        }
+
+        .intro {
+            color: #667085;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 16px;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #16a34a;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #16a34a;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #15803d;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #ecfdf3;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #14532d;
+            margin-bottom: 5px;
+        }
+
+        #sarValue {
+            font-size: 36px;
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .formula {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 18px;
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+
+        .info {
+            color: #475467;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #667085;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 SAR Calculator</h1>
+    <p>Sodium Adsorption Ratio for Irrigation Water</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Calculate SAR</h2>
+
+        <p class="intro">
+            Enter sodium, calcium and magnesium concentrations
+            in milliequivalents per liter (meq/L).
+        </p>
+
+        <label for="sodium">
+            Sodium (Na) — meq/L
+        </label>
+
+        <input
+            type="number"
+            id="sodium"
+            placeholder="Example: 10"
+            step="any"
+            min="0"
+        >
+
+        <label for="calcium">
+            Calcium (Ca) — meq/L
+        </label>
+
+        <input
+            type="number"
+            id="calcium"
+            placeholder="Example: 5"
+            step="any"
+            min="0"
+        >
+
+        <label for="magnesium">
+            Magnesium (Mg) — meq/L
+        </label>
+
+        <input
+            type="number"
+            id="magnesium"
+            placeholder="Example: 4"
+            step="any"
+            min="0"
+        >
+
+        <button onclick="calculateSAR()">
+            Calculate SAR
+        </button>
+
+        <div class="result" id="result">
+
+            <h3>Your SAR Result</h3>
+
+            <div id="sarValue">0</div>
+
+            <p>Sodium Adsorption Ratio</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>What is SAR?</h2>
+
+        <p class="info">
+            Sodium Adsorption Ratio (SAR) is an important indicator
+            used to evaluate the sodium hazard of irrigation water.
+            It relates the concentration of sodium to calcium and
+            magnesium in the water.
+        </p>
+
+        <div class="formula">
+            SAR = Na ÷ √[(Ca + Mg) ÷ 2]
+        </div>
+
+        <br>
+
+        <p class="info">
+            <strong>Important:</strong> Na, Ca and Mg should be
+            expressed in meq/L for this calculation.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    SAR Calculator — Agricultural & Soil Science Tools
+</footer>
+
+
+<script>
+
+function calculateSAR() {
+
+    const sodium = parseFloat(document.getElementById("sodium").value);
+    const calcium = parseFloat(document.getElementById("calcium").value);
+    const magnesium = parseFloat(document.getElementById("magnesium").value);
+
+    if (
+        isNaN(sodium) ||
+        isNaN(calcium) ||
+        isNaN(magnesium)
+    ) {
+        alert("Please enter all three values.");
+        return;
+    }
+
+    if (
+        sodium < 0 ||
+        calcium < 0 ||
+        magnesium < 0
+    ) {
+        alert("Values cannot be negative.");
+        return;
+    }
+
+    if (calcium + magnesium === 0) {
+        alert("Calcium and magnesium cannot both be zero.");
+        return;
+    }
+
+    const sar =
+        sodium / Math.sqrt((calcium + magnesium) / 2);
+
+    document.getElementById("sarValue").textContent =
+        sar.toFixed(2);
+
+    document.getElementById("result").style.display =
+        "block";
+}
+
+</script>
+
+</body>
+  </html>
